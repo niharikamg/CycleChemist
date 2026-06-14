@@ -54,9 +54,12 @@ def load_model(model_path, vocab, config_path=None, device='cuda:0'):
     else:
         state_dict = checkpoint
 
-    # Load config
+    # Load config — fall back to config.json in the same directory as the checkpoint
+    if config_path is None:
+        config_path = os.path.join(os.path.dirname(model_path), 'config.json')
+
     config_dict = {'vocab_size': len(vocab)}
-    if config_path and os.path.exists(config_path):
+    if os.path.exists(config_path):
         with open(config_path, "r") as f:
             config_dict.update(json.load(f))
     
