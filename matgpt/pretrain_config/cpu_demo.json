@@ -1,0 +1,43 @@
+{
+    "run_name": "matgpt_cpu_demo",
+    "dataset": "exp_dataset",
+
+    "n_layer": 4,
+    "n_head": 4,
+    "n_embd": 128,
+    "block_size": 340,
+
+    "max_epochs": 3,
+    "batch_size": 16,
+    "learning_rate": 3e-4,
+    "lr_decay": true,
+    "warmup": 0.01,
+    "weight_decay": 0.1,
+    "grad_norm_clip": 1.0,
+    "aug_prob": 0.0,
+
+    "vocab_path": "",
+    "ckpt_save_path": "matgpt/ckpt",
+
+    "use_tensorboard": true,
+    "val_inter": 1000000,
+    "save_epoch": 3,
+
+    "continued_pretrain": false,
+    "ckpt_load_path": "",
+    "freeze_layers": 0,
+    "keep_train_modules": [],
+    "freeze_modules": [],
+
+    "use_rotary": true,
+    "use_rel_pos_bias": true,
+    "use_gated_mlp": true,
+
+    "use_diversity_loss": false,
+    "diversity_weight": 0.1,
+    "use_nucleus_sampling": false,
+    "nucleus_p": 0.9,
+    "use_temperature_annealing": false,
+    "min_temperature": 0.5,
+    "max_temperature": 1.5
+}
